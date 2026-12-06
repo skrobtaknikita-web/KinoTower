@@ -1,0 +1,1 @@
+const toggle=document.querySelector('#toggle'); if(toggle){toggle.addEventListener('click',()=>{const p=document.querySelector('#password');p.type=p.type==='password'?'text':'password';toggle.textContent=p.type==='password'?'Показать пароль':'Скрыть пароль';});}
