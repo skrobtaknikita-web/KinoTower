@@ -18,7 +18,7 @@ php artisan migrate
 php artisan db:seed
 php artisan serve
 ```
-Откройте http://127.0.0.1:8000/admin/ и войдите с ADMIN_EMAIL и ADMIN_PASSWORD. Сидер не меняет пароль уже существующего администратора.
+Откройте http://127.0.0.1:8000/admin/ без входа. В разделе «Пользователи» введите ADMIN_PASSWORD. Сидер не меняет пароль уже существующего администратора.
 
 ## Реализация
 - Миграции по PDF: genders, countries, categories, users, films, category_films, reviews, ratings; дополнительно admins. Стандартная миграция users адаптирована под предметную область; системные таблицы Laravel сохранены.
@@ -26,7 +26,7 @@ php artisan serve
 - Модели Eloquent, отношения, fillable и SoftDeletes по схеме.
 - Собственный адаптивный Blade layout, форма входа, главная со счётчиками.
 - Отдельный guard admin, RouteServiceProvider, middleware, AuthController, CSRF, ограничение попыток входа.
-- CRUD не входит в задания 1–6.
+- CRUD стран, жанров, фильмов, пользователей, отзывов и оценок реализован. Открытая панель предназначена только для локального учебного запуска; не публикуйте её в интернете.
 
 ## Проверка
 `php artisan route:list` и `php artisan test`. Для тестов установите pdo_sqlite: phpunit.xml использует отдельную БД в памяти.

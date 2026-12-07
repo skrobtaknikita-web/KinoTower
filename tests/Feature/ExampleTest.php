@@ -1,2 +1,2 @@
 <?php
-test('root redirects to admin login', function () { $this->get('/')->assertRedirect(route('admin.login')); });
+test('root redirects to admin.dashboard', function () { $this->get('/')->assertRedirect(route('admin.dashboard')); });
