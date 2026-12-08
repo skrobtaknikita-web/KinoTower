@@ -1,24 +1,10 @@
 # KinoTower — Laravel 12
 Административная панель онлайн-кинотеатра. Задания 1–6 и CRUD 1–7.
 
-## Запуск
-Требуются PHP 8.2+, Composer, MySQL 8.4, расширения PHP Laravel (включая pdo_mysql, mbstring, XML).
-Создайте БД `kinotower` в MySQL. В Open Server используйте хост `mysql-8.4`.
-
-```bash
-composer install
-cp .env.example .env
-php artisan key:generate
-```
-В Windows PowerShell вместо cp можно использовать `Copy-Item .env.example .env`.
-В `.env` задайте DB_USERNAME и DB_PASSWORD. Для локальной открытой панели администратор не требуется.
-
-```bash
-php artisan migrate
-php artisan db:seed
-php artisan serve
-```
-Откройте http://127.0.0.1:8000/admin/ без входа. Раздел «Пользователи» также открыт: можно редактировать, удалять и восстанавливать записи.
+## Запуск с нуля в Laragon
+Распакуйте проект в C:\laragon\www\kinotower, включите Start All, откройте Terminal в Laragon и выполните `cd /d C:\laragon\www\kinotower`, затем `START-LARAGON.bat` (в PowerShell: ` .\START-LARAGON.bat`). Скрипт создаёт .env, ключ, базу MySQL, выполняет миграции и сиды, запускает локальный сервер. Предполагается MySQL root без пароля на порту 3306. Если настройки другие, создайте БД вручную и измените .env.
+В архиве включены зависимости vendor из исходного Laravel с идентичным composer.lock. PHP 8.2+ и расширения Laravel обязательны.
+Откройте http://127.0.0.1:8000/admin/. Демо-сиды создают 20 пользователей, 18 вымышленных фильмов, отзывы и оценки. Видео-ссылки демонстрационные, не рабочие фильмы. Вход не требуется.
 
 ## Реализация
 - Миграции по PDF: genders, countries, categories, users, films, category_films, reviews, ratings; дополнительно admins. Стандартная миграция users адаптирована под предметную область; системные таблицы Laravel сохранены.
