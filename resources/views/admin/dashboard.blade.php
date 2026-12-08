@@ -1,5 +1,5 @@
 @extends('admin.layout')
 @section('title','Главная')
 @section('content')
-<small>АДМИНИСТРИРОВАНИЕ / ОБЗОР</small><h1>Панель управления</h1><p>Добро пожаловать в KinoTower.</p><div class="stats">@foreach($counts as $label => $count)<article><small>{{ $label }}</small><strong>{{ $count }}</strong></article>@endforeach</div><article><h2>KinoTower</h2><p>Обзор данных онлайн-кинотеатра. Раздел пользователей защищён паролем.</p></article>
+<small>АДМИНИСТРИРОВАНИЕ / ОБЗОР</small><h1>Панель управления</h1><p>Добро пожаловать в KinoTower.</p><div class="stats">@foreach($counts as $label => $count)<article><small>{{ $label }}</small><strong>{{ $count }}</strong></article>@endforeach</div><article class="hero"><h2>KinoTower / Каталог</h2><p>Обзор данных онлайн-кинотеатра. Управляйте каталогом, пользователями и отзывами.</p><a class="btn" href="{{ route('admin.films.index') }}">Открыть фильмы →</a></article><h2>Фильмы в каталоге</h2><div class="poster-grid">@foreach(\App\Models\Film::latest()->take(6)->get() as $film)<a href="{{ route('admin.films.show',$film) }}"><img src="{{ $film->link_img }}" alt=""><strong>{{ $film->name }}</strong><small>{{ $film->year_of_issue }}</small></a>@endforeach</div>
 @endsection

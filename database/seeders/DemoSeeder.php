@@ -5,16 +5,16 @@ use App\Models\{Gender,Country,Category,User,Film,Review,Rating};
 class DemoSeeder extends Seeder {
  public function run(): void {
   $genders=Gender::pluck('id')->all();
-  $countries=Country::pluck('id')->all();
-  $categories=Category::pluck('id')->all();
-  for($i=1;$i<=20;$i++) {
-   $user=User::withTrashed()->firstOrCreate(['email'=>"demo$i@example.test"],['fio'=>"Тестовый пользователь $i",'gender_id'=>$genders[($i-1)%count($genders)],'birthday'=>'2000-01-01','password'=>\Illuminate\Support\Str::random(32)]);
-   if($i<=18){
-    $film=Film::withTrashed()->firstOrCreate(['name'=>"Учебный фильм $i"],['country_id'=>$countries[($i-1)%count($countries)],'duration'=>90+$i,'year_of_issue'=>2020+$i%6,'age'=>12,'link_video'=>'https://example.com/demo']);
-    $film->categories()->syncWithoutDetaching([$categories[($i-1)%count($categories)]]);
-    Review::withTrashed()->firstOrCreate(['film_id'=>$film->id,'user_id'=>$user->id],['message'=>"Демонстрационный отзыв $i",'is_approved'=>$i%2]);
-    Rating::firstOrCreate(['film_id'=>$film->id,'user_id'=>$user->id],['ball'=>5+$i%6]);
-   }
+  $names=['Александр Иванов','Мария Смирнова','Даниил Ким','Анна Петрова','Артём Волков','Алина Соколова','Никита Орлов','София Попова','Максим Лебедев','Диана Кузнецова'];
+  $messages=['Отличная атмосфера и интересный сюжет.','Хорошая актёрская игра, рекомендую.','Запоминающийся фильм, хочется пересмотреть.','Интересная история и прекрасная музыка.'];
+  $films=json_decode(file_get_contents(__DIR__.'/films.json'),true,512,JSON_THROW_ON_ERROR);
+  foreach($films as $i=>[$name,$country,$genre,$year,$duration,$age]) {
+   $c=Country::firstOrCreate(['name'=>$country]); $g=Category::firstOrCreate(['name'=>$genre]);
+   $film=Film::withTrashed()->firstOrCreate(['name'=>$name],['country_id'=>$c->id,'duration'=>$duration,'year_of_issue'=>$year,'age'=>$age,'link_img'=>'/posters/'.($i+1).'.svg','link_video'=>'https://www.youtube.com/results?search_query='.rawurlencode($name.' trailer')]);
+   $film->categories()->syncWithoutDetaching([$g->id]);
+   $user=User::withTrashed()->firstOrCreate(['email'=>'demo'.($i+1).'@example.test'],['fio'=>$names[$i%10],'gender_id'=>$genders[$i%count($genders)],'birthday'=>'2000-01-01','password'=>\Illuminate\Support\Str::random(32)]);
+   Review::withTrashed()->firstOrCreate(['film_id'=>$film->id,'user_id'=>$user->id],['message'=>$messages[$i%4],'is_approved'=>$i%2]);
+   Rating::firstOrCreate(['film_id'=>$film->id,'user_id'=>$user->id],['ball'=>7+$i%4]);
   }
  }
 }
