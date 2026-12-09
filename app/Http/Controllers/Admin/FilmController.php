@@ -5,7 +5,7 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use App\Models\{Country,Category,Film,User,Review,Rating,CategoryFilm};
 class FilmController extends Controller {
- public function index(Request $request) { return view('admin.catalog', ['items'=>Film::query()->with(['country','categories'])->when($request->filled('country_id'),fn($q)=>$q->where('country_id',$request->country_id))->when($request->filled('category_id'),fn($q)=>$q->whereHas('categories',fn($c)=>$c->where('categories.id',$request->category_id)))->orderBy('id','desc')->paginate(15)->withQueryString(),'type'=>'films','heading'=>'Фильмы']+['countries'=>Country::orderBy('name')->get(),'categories'=>Category::orderBy('name')->get()]); }
+ public function index(Request $request) { return view('admin.films', ['items'=>Film::query()->with(['country','categories'])->when($request->filled('q'),fn($q)=>$q->where('name','like','%'.$request->input('q').'%'))->when($request->filled('country_id'),fn($q)=>$q->where('country_id',$request->country_id))->when($request->filled('category_id'),fn($q)=>$q->whereHas('categories',fn($c)=>$c->where('categories.id',$request->category_id)))->orderBy('id','desc')->paginate(12)->withQueryString(),'type'=>'films','heading'=>'Фильмы']+['countries'=>Country::orderBy('name')->get(),'categories'=>Category::orderBy('name')->get()]); }
  public function create() { return view('admin.catalog-form',['item'=>new Film,'type'=>'films']+['countries'=>Country::orderBy('name')->get(),'categories'=>Category::orderBy('name')->get()]); }
  private function saveFilm(Request $request, Film $film) {
   $data=$request->validate([

@@ -1,5 +1,13 @@
 @extends('admin.layout')
-@section('title','Главная')
 @section('content')
-<small>АДМИНИСТРИРОВАНИЕ / ОБЗОР</small><h1>Панель управления</h1><p>Добро пожаловать в KinoTower.</p><div class="stats">@foreach($counts as $label => $count)<article><small>{{ $label }}</small><strong>{{ $count }}</strong></article>@endforeach</div><article class="hero"><h2>KinoTower / Каталог</h2><p>Обзор данных онлайн-кинотеатра. Управляйте каталогом, пользователями и отзывами.</p><a class="btn" href="{{ route('admin.films.index') }}">Открыть фильмы →</a></article><h2>Фильмы в каталоге</h2><div class="poster-grid">@foreach(\App\Models\Film::latest()->take(6)->get() as $film)<a href="{{ route('admin.films.show',$film) }}"><img src="{{ $film->poster_url }}" alt="Постер" onerror="this.onerror=null;this.src='{{ asset('posters/fallback.svg') }}'"><strong>{{ $film->name }}</strong><small>{{ $film->year_of_issue }}</small></a>@endforeach</div>
+<section class="hero"><small> KINOTOWER STUDIO / 01</small><h1>Кино начинается здесь.</h1><p>Управляйте каталогом, зрителями и впечатлениями в одном пространстве.</p><a class="btn" href="{{ route('admin.films.index') }}">Открыть каталог →</a></section>
+<div class="stats">
+@foreach($counts as $label=>$count)
+<article><small>{{ $label }}</small><strong>{{ $count }}</strong></article>
+@endforeach
+</div><div class="section-head"><h2>Последние фильмы</h2><a href="{{ route('admin.films.index') }}">Весь каталог →</a></div><div class="poster-grid">
+@foreach(\App\Models\Film::latest()->take(6)->get() as $film)
+<a class="movie" href="{{ route('admin.films.show',$film) }}"><img src="{{ $film->poster_url }}" alt="{{ $film->name }}" onerror="this.onerror=null;this.src='/posters/fallback.svg'"><strong>{{ $film->name }}</strong><small>{{ $film->year_of_issue }} · {{ $film->age }}+</small></a>
+@endforeach
+</div>
 @endsection

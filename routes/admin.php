@@ -4,7 +4,7 @@ use App\Http\Controllers\Admin\AuthController;
 Route::get('/login', fn () => redirect()->route('admin.dashboard'))->name('admin.login');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('admin.authenticate');
 Route::group([], function () {
- Route::get('/', function () { return view('admin.dashboard', ['counts' => [ 'Фильмы' => \App\Models\Film::count(), 'Категории' => \App\Models\Category::count(), 'Отзывы' => \App\Models\Review::count() ]]); })->name('admin.dashboard');
+ Route::get('/', function () { return view('admin.dashboard', ['counts' => [ 'Фильмы' => \App\Models\Film::count(), 'Категории' => \App\Models\Category::count(), 'Отзывы' => \App\Models\Review::count(), 'Зрители' => \App\Models\User::count(), 'Оценки' => \App\Models\Rating::count() ]]); })->name('admin.dashboard');
  Route::post('/logout', [AuthController::class, 'logout'])->name('admin.logout');
  Route::name('admin.')->group(function () {
  Route::resource('countries', \App\Http\Controllers\Admin\CountryController::class)->except('show');
