@@ -3,7 +3,7 @@
 <a class="btn secondary-btn" href="{{ route('admin.films.index') }}">← К списку фильмов</a>
 <h1>{{ $film->name }}</h1>
 <article class="film-detail">
-<img class="detail-poster" src="{{ $film->poster_url }}" alt="Постер" onerror="this.onerror=null;this.src='/posters/fallback.svg'">
+<img class="detail-poster" src="{{ $film->poster_url }}" alt="Постер" onerror="this.onerror=null;this.src='{{ $film->poster_fallback_url }}'">
 <div>
 <p>Страна: {{ $film->country?->name }}</p>
 <p>Длительность: {{ $film->duration }} мин.</p>
